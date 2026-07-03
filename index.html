@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성공적인 은퇴 가이드 — For Second Life</title>
+<meta name="description" content="희망퇴직 절차부터 퇴직소득세 절세, 3층 연금 설계, 은퇴자금 운용까지 — 실제 퇴직 경험과 삼성생명 은퇴연구소 자료로 정리한 은퇴 준비 가이드">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   성공적인 은퇴 가이드 — design tokens
+   paper+pine+brass : 차분하고 신뢰감 있는 자산설계 문서 톤
+   ============================================================ */
+:root{
+  --paper:#F7F6F1;
+  --card:#FDFCF8;
+  --card-2:#F0EEE5;
+  --ink:#232B26;
+  --ink-2:#5A655E;
+  --ink-3:#8A948C;
+  --pine:#1E4A3A;
+  --pine-soft:#E4EBE5;
+  --brass:#95742F;
+  --brass-soft:#F1EADA;
+  --line:#E3E1D5;
+  --line-strong:#CFCCBD;
+  --warn-bg:#F6EBE7;
+  --warn-ink:#8A4632;
+  --c1:#1B8A5A; /* 국민연금 */
+  --c2:#B4771F; /* 개인연금 */
+  --c3:#3E6EB0; /* 퇴직급여·IRP */
+  --c4:#A94A62; /* 배당·이자 */
+  --shadow:0 1px 2px rgba(35,43,38,.05),0 8px 28px -12px rgba(35,43,38,.12);
+  --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",Batang,serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#111814;
+    --card:#18211C;
+    --card-2:#1E2922;
+    --ink:#E6E4DA;
+    --ink-2:#A3AEA5;
+    --ink-3:#75817A;
+    --pine:#8FBFA6;
+    --pine-soft:#1D2E26;
+    --brass:#C7A25C;
+    --brass-soft:#2A2618;
+    --line:#28322B;
+    --line-strong:#39453D;
+    --warn-bg:#2E211C;
+    --warn-ink:#D99B84;
+    --c1:#35A374; --c2:#BE8329; --c3:#6493E6; --c4:#D06E85;
+    --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 28px -12px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#F7F6F1; --card:#FDFCF8; --card-2:#F0EEE5;
+  --ink:#232B26; --ink-2:#5A655E; --ink-3:#8A948C;
+  --pine:#1E4A3A; --pine-soft:#E4EBE5; --brass:#95742F; --brass-soft:#F1EADA;
+  --line:#E3E1D5; --line-strong:#CFCCBD;
+  --warn-bg:#F6EBE7; --warn-ink:#8A4632;
+  --c1:#1B8A5A; --c2:#B4771F; --c3:#3E6EB0; --c4:#A94A62;
+  --shadow:0 1px 2px rgba(35,43,38,.05),0 8px 28px -12px rgba(35,43,38,.12);
+}
+:root[data-theme="dark"]{
+  --paper:#111814; --card:#18211C; --card-2:#1E2922;
+  --ink:#E6E4DA; --ink-2:#A3AEA5; --ink-3:#75817A;
+  --pine:#8FBFA6; --pine-soft:#1D2E26; --brass:#C7A25C; --brass-soft:#2A2618;
+  --line:#28322B; --line-strong:#39453D;
+  --warn-bg:#2E211C; --warn-ink:#D99B84;
+  --c1:#35A374; --c2:#BE8329; --c3:#6493E6; --c4:#D06E85;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 28px -12px rgba(0,0,0,.45);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16.5px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--pine);text-decoration-color:color-mix(in srgb,var(--pine) 40%,transparent);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--pine)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+
+/* ---------- header ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:20px;height:60px}
+.brand{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:-.01em}
+.brand em{font-style:normal;color:var(--brass)}
+nav.toc{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{
+  font-size:13.5px;color:var(--ink-2);text-decoration:none;white-space:nowrap;
+  padding:6px 11px;border-radius:99px;
+}
+nav.toc a:hover{color:var(--ink);background:var(--card-2)}
+nav.toc a.on{color:var(--paper);background:var(--pine)}
+:root[data-theme="dark"] nav.toc a.on, .dark-toc{color:var(--paper)}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--brass);width:0}
+
+/* ---------- layout ---------- */
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.wrap-wide{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brass);margin:0 0 22px;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:700;letter-spacing:-.015em;
+  font-size:clamp(38px,6.4vw,60px);line-height:1.22;margin:0 0 26px;text-wrap:balance;
+}
+.hero .deck{font-size:18.5px;line-height:1.85;color:var(--ink-2);max-width:620px;margin:0 0 34px}
+.hero .deck strong{color:var(--ink);font-weight:600}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13.5px;color:var(--ink-3)}
+.meta-row span b{color:var(--ink-2);font-weight:600}
+
+/* ---------- stat band ---------- */
+.statband{padding:48px 0 8px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:720px){.stat-grid{grid-template-columns:1fr}}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:24px 24px 20px;box-shadow:var(--shadow);
+}
+.stat .k{font-size:13px;font-weight:600;color:var(--ink-2);margin:0 0 10px;letter-spacing:.02em}
+.stat .v{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1.1;color:var(--pine);font-variant-numeric:tabular-nums;margin:0}
+.stat .v small{font-size:17px;font-weight:600;color:var(--ink-2);margin-left:2px}
+.stat .d{font-size:13px;color:var(--ink-3);margin:10px 0 0;line-height:1.6}
+.stat.accent .v{color:var(--brass)}
+.src-note{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;text-align:right}
+
+/* ---------- sections ---------- */
+section.part{padding:72px 0 8px}
+.part-head{margin:0 0 40px}
+.part-no{
+  display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.2em;
+  color:var(--brass);border:1px solid color-mix(in srgb,var(--brass) 45%,transparent);
+  border-radius:99px;padding:5px 14px;margin:0 0 18px;
+}
+.part-head h2{
+  font-family:var(--serif);font-weight:700;font-size:clamp(27px,4vw,36px);
+  letter-spacing:-.01em;line-height:1.3;margin:0 0 14px;text-wrap:balance;
+}
+.part-head .sub{font-size:16.5px;color:var(--ink-2);max-width:600px;margin:0;line-height:1.8}
+h3{
+  font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.005em;
+  margin:52px 0 16px;line-height:1.4;
+}
+h3 .tag{
+  font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.12em;
+  color:var(--brass);vertical-align:2px;margin-left:10px;
+}
+p{margin:0 0 18px}
+.muted{color:var(--ink-2)}
+ul.ticks{list-style:none;padding:0;margin:0 0 22px}
+ul.ticks li{position:relative;padding:0 0 12px 30px}
+ul.ticks li::before{
+  content:"";position:absolute;left:2px;top:9px;width:14px;height:9px;
+  border-left:2.5px solid var(--brass);border-bottom:2.5px solid var(--brass);
+  transform:rotate(-48deg);border-radius:1px;
+}
+ul.ticks li b{font-weight:600}
+ul.plain{padding-left:20px;margin:0 0 22px}
+ul.plain li{padding:0 0 8px}
+
+/* ---------- callouts ---------- */
+.note,.warn{
+  border-radius:12px;padding:20px 24px;margin:26px 0;font-size:15.5px;line-height:1.8;
+}
+.note{background:var(--pine-soft);border:1px solid color-mix(in srgb,var(--pine) 22%,transparent)}
+.warn{background:var(--warn-bg);border:1px solid color-mix(in srgb,var(--warn-ink) 26%,transparent)}
+.note .lb,.warn .lb{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.16em;margin:0 0 8px;
+}
+.note .lb{color:var(--pine)}
+.warn .lb{color:var(--warn-ink)}
+.note p:last-child,.warn p:last-child{margin-bottom:0}
+
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:26px 0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 22px 18px;box-shadow:var(--shadow);
+}
+.card h4{font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.005em}
+.card h4 .n{font-family:var(--serif);color:var(--brass);margin-right:8px}
+.card p{font-size:14.5px;color:var(--ink-2);line-height:1.75;margin:0}
+.card p b{color:var(--ink);font-weight:600}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:26px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;line-height:1.65}
+caption{
+  caption-side:top;text-align:left;font-weight:700;font-size:15px;
+  padding:18px 20px 4px;letter-spacing:-.005em;
+}
+th,td{text-align:left;padding:12px 20px;vertical-align:top}
+thead th{
+  font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);
+  border-bottom:1px solid var(--line-strong);white-space:nowrap;
+}
+tbody tr+tr td,tbody tr+tr th{border-top:1px solid var(--line)}
+tbody th{font-weight:600;white-space:nowrap;color:var(--ink)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td .good{color:var(--pine);font-weight:600}
+td .bad{color:var(--warn-ink);font-weight:600}
+.tbl-note{font-size:12.5px;color:var(--ink-3);padding:6px 20px 16px;margin:0}
+
+/* ---------- income map ---------- */
+.figure{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:28px 28px 22px;margin:34px 0;box-shadow:var(--shadow);
+}
+.figure .f-title{font-weight:700;font-size:16.5px;margin:0 0 4px;letter-spacing:-.005em}
+.figure .f-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 24px}
+.imap{position:relative;margin-top:34px;--band-ink:#fff}
+@media (prefers-color-scheme: dark){.imap{--band-ink:#0F1512}}
+:root[data-theme="light"] .imap{--band-ink:#fff}
+:root[data-theme="dark"] .imap{--band-ink:#0F1512}
+.imap .grid-x{
+  display:grid;grid-template-columns:repeat(35,1fr);
+  position:absolute;inset:0 0 26px 0;pointer-events:none;
+}
+.imap .grid-x i{border-left:1px solid var(--line);grid-row:1}
+.imap .rows{display:grid;gap:9px;position:relative}
+.imap .row{display:grid;grid-template-columns:repeat(35,1fr);height:38px}
+.imap .band{
+  border-radius:5px;display:flex;align-items:center;padding:0 12px;
+  font-size:12.5px;font-weight:700;color:var(--band-ink);white-space:nowrap;overflow:hidden;
+  cursor:default;box-shadow:0 0 0 2px var(--card);
+}
+.imap .band.fade{
+  -webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);
+  mask-image:linear-gradient(90deg,#000 78%,transparent);
+  box-shadow:none;
+}
+.imap .band:hover{filter:brightness(1.08)}
+.imap .axis{
+  display:grid;grid-template-columns:repeat(35,1fr);margin-top:8px;
+  font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+}
+.imap .axis span{grid-row:1;transform:translateX(-50%);white-space:nowrap}
+.crevasse{
+  position:absolute;top:-6px;bottom:20px;border-inline:1.5px dashed var(--warn-ink);
+  background:color-mix(in srgb,var(--warn-ink) 5%,transparent);
+  pointer-events:none;border-radius:2px;
+}
+.crevasse b{
+  position:absolute;top:-4px;left:50%;transform:translate(-50%,-100%);
+  font-size:11.5px;font-weight:700;color:var(--warn-ink);white-space:nowrap;
+  background:var(--card);padding:1px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--warn-ink) 35%,transparent);
+}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.f-foot{font-size:12.5px;color:var(--ink-3);margin:16px 0 0;line-height:1.7}
+#tip{
+  position:fixed;z-index:90;pointer-events:none;display:none;
+  background:var(--ink);color:var(--paper);font-size:12.5px;line-height:1.55;
+  padding:8px 12px;border-radius:8px;max-width:260px;box-shadow:var(--shadow);
+}
+
+/* ---------- compare bars ---------- */
+.cmp{margin:10px 0 6px;display:grid;gap:14px}
+.cmp .cr .cl{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.cmp .cr .cl b{font-variant-numeric:tabular-nums}
+.cmp .track{height:14px;border-radius:4px;background:var(--card-2);overflow:hidden}
+.cmp .fill{height:100%;border-radius:4px 3px 3px 4px}
+
+/* ---------- calculator ---------- */
+.calc{
+  background:var(--pine-soft);border:1px solid color-mix(in srgb,var(--pine) 22%,transparent);
+  border-radius:14px;padding:28px;margin:34px 0;
+}
+.calc h4{font-family:var(--serif);font-size:18.5px;margin:0 0 6px}
+.calc .c-sub{font-size:13.5px;color:var(--ink-2);margin:0 0 20px}
+.calc .frm{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.calc label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.calc input,.calc select{
+  font:inherit;font-size:15px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line-strong);border-radius:8px;padding:9px 12px;width:150px;
+  font-variant-numeric:tabular-nums;
+}
+.calc .res{
+  flex:1 1 220px;min-width:220px;background:var(--card);border-radius:10px;
+  padding:14px 18px;border:1px solid var(--line);
+}
+.calc .res .rk{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.04em}
+.calc .res .rv{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--pine);font-variant-numeric:tabular-nums}
+.calc .res .rv small{font-size:14px;font-family:var(--sans);color:var(--ink-2);font-weight:600}
+.calc .c-note{font-size:12.5px;color:var(--ink-3);margin:16px 0 0;line-height:1.7}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:30px 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line-strong);border-radius:2px}
+.tl li{position:relative;padding:0 0 26px 40px}
+.tl li::before{
+  content:"";position:absolute;left:3px;top:7px;width:14px;height:14px;border-radius:50%;
+  background:var(--brass);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--brass);
+}
+.tl li.major::before{background:var(--pine);box-shadow:0 0 0 1.5px var(--pine)}
+.tl .when{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--brass);display:block;margin-bottom:3px}
+.tl li.major .when{color:var(--pine)}
+.tl .what{font-weight:700;font-size:16px}
+.tl p{font-size:14.5px;color:var(--ink-2);margin:5px 0 0;max-width:600px}
+
+/* ---------- checklist ---------- */
+.check-group{margin:26px 0}
+.check-group h4{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--brass);margin:26px 0 12px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:9px;cursor:pointer}
+.chk:hover{background:var(--card-2)}
+.chk input{margin:6px 0 0;accent-color:var(--pine);width:16px;height:16px;flex:none;cursor:pointer}
+.chk span{font-size:15px;line-height:1.65}
+.chk input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+
+/* ---------- 4 pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:30px 0}
+.pillar{border-radius:12px;padding:24px 22px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pine);box-shadow:var(--shadow)}
+.pillar:nth-child(2){border-top-color:var(--c1)}
+.pillar:nth-child(3){border-top-color:var(--brass)}
+.pillar:nth-child(4){border-top-color:var(--c3)}
+.pillar .p-k{font-family:var(--serif);font-size:18px;font-weight:700;margin:0 0 4px}
+.pillar .p-e{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--ink-3);margin:0 0 12px}
+.pillar p{font-size:14px;color:var(--ink-2);line-height:1.75;margin:0}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:88px;padding:48px 0 64px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+@media (max-width:720px){footer .cols{grid-template-columns:1fr}}
+footer h5{font-size:12.5px;font-weight:700;letter-spacing:.16em;color:var(--brass);margin:0 0 14px}
+footer p,footer li{font-size:13.5px;color:var(--ink-2);line-height:1.8}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{padding:0 0 6px}
+.fin{
+  font-family:var(--serif);font-size:19px;text-align:center;color:var(--ink-2);
+  margin:80px auto 0;max-width:560px;line-height:2;text-wrap:balance;
+}
+.fin b{color:var(--pine)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">성공적인 <em>은퇴</em> 가이드</a>
+    <nav class="toc" aria-label="목차">
+      <a href="#part1">퇴직 전 준비</a>
+      <a href="#part2">퇴직금·절세</a>
+      <a href="#part3">퇴직 직후 행정</a>
+      <a href="#part4">3층 연금</a>
+      <a href="#part5">자금 운용</a>
+      <a href="#part6">삶의 설계</a>
+      <a href="#checklist">체크리스트</a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">For Second Life · 은퇴 설계 노트</p>
+    <h1>퇴직은 끝이 아니라,<br>두 번째 삶의 설계입니다</h1>
+    <p class="deck">
+      희망퇴직 의사결정부터 퇴직소득세 절세, 건강보험·실업급여 행정, 3층 연금 설계,
+      그리고 은퇴자금 인출 전략까지. <strong>실제 퇴직을 경험한 선배의 기록</strong>과
+      삼성생명 은퇴연구소 조사, 최신 제도를 한 페이지에 정리했습니다.
+      순서대로 읽으면 퇴직 전 준비에서 은퇴 후 운용까지 하나의 여정이 됩니다.
+    </p>
+    <div class="meta-row">
+      <span><b>바탕 자료</b> · 퇴직 경험 정리 노트(2024.11)</span>
+      <span><b>참고</b> · 삼성생명 은퇴연구소, 국민연금공단, 건강보험공단</span>
+      <span><b>제도 기준</b> · 2026년 7월</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= STATS ================= -->
+<div class="statband">
+  <div class="wrap-wide">
+    <div class="stat-grid">
+      <div class="stat">
+        <p class="k">은퇴 후 최소 생활비 (부부 기준, 비은퇴자 예상)</p>
+        <p class="v">월 193<small>만원</small></p>
+        <p class="d">기본적인 의식주를 유지하는 데 필요하다고 답한 금액</p>
+      </div>
+      <div class="stat accent">
+        <p class="k">경제적으로 부족함 없는 적정 생활비</p>
+        <p class="v">월 288<small>만원</small></p>
+        <p class="d">여가·관계 활동까지 여유 있게 누리기 위한 수준</p>
+      </div>
+      <div class="stat">
+        <p class="k">실제 은퇴 가구의 평균 생활비</p>
+        <p class="v">월 190<small>만원</small></p>
+        <p class="d">50대 225만 · 60대 179만 · 70대 145만원으로 점차 감소</p>
+      </div>
+    </div>
+    <p class="src-note">출처 : 삼성생명 은퇴연구소 「한국인의 은퇴준비」 조사</p>
+  </div>
+</div>
+
+<!-- ================= INCOME MAP ================= -->
+<div class="wrap-wide">
+  <div class="figure">
+    <p class="f-title">은퇴 소득 지도 — 나이대별로 어떤 주머니에서 생활비가 나오는가</p>
+    <p class="f-sub">55세 퇴직 가정의 예시 설계. 국민연금이 개시되는 65세까지의 공백(소득 크레바스)을 퇴직급여·개인연금·배당이 메운다.</p>
+    <div class="imap" id="imap">
+      <div class="grid-x" aria-hidden="true">
+        <i style="grid-column:6"></i><i style="grid-column:11"></i><i style="grid-column:16"></i>
+        <i style="grid-column:21"></i><i style="grid-column:26"></i><i style="grid-column:31"></i>
+      </div>
+      <div class="crevasse" style="left:0%;width:28.6%"><b>소득 크레바스 (55–65세)</b></div>
+      <div class="rows">
+        <div class="row">
+          <div class="band" style="grid-column:1/11;background:var(--c3)"
+               data-tip="법정+희망퇴직금을 IRP로 수령한 뒤, 연금수령한도 안에서 매년 인출. 퇴직소득세 30% 감면(11년차부터 40%)을 받으며 국민연금 개시 전 주 소득원 역할.">퇴직급여 · IRP 인출</div>
+        </div>
+        <div class="row">
+          <div class="band" style="grid-column:1/11;background:var(--c2)"
+               data-tip="회사지원 개인연금(삼성생명·삼성화재 등). 20년 균등수령 대신 10년 집중 수령으로 화폐가치 하락을 방어하고 크레바스 구간 생활비를 보강.">개인연금 (10년 집중 수령)</div>
+        </div>
+        <div class="row">
+          <div class="band fade" style="grid-column:11/36;background:var(--c1)"
+               data-tip="1969년생 이후는 65세 개시(조기수령 시 연 6% 감액, 연기 시 연 7.2% 가산). 유일하게 매년 물가상승률만큼 수령액이 올라가는 종신 소득.">국민연금 (65세~ · 물가연동 종신)</div>
+        </div>
+        <div class="row">
+          <div class="band fade" style="grid-column:1/36;background:var(--c4)"
+               data-tip="ISA·증권계좌의 배당주/배당 ETF에서 나오는 현금흐름. 원금을 최대한 지키면서 평생 이어지는 보조 소득으로 설계.">배당 · 이자 (ISA / 증권계좌)</div>
+        </div>
+      </div>
+      <div class="axis" aria-hidden="true">
+        <span style="grid-column:1">55세</span><span style="grid-column:6">60</span>
+        <span style="grid-column:11">65</span><span style="grid-column:16">70</span>
+        <span style="grid-column:21">75</span><span style="grid-column:26">80</span>
+        <span style="grid-column:31">85</span><span style="grid-column:35">90세</span>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--c3)"></i>퇴직급여(IRP)</span>
+      <span><i style="background:var(--c2)"></i>개인연금</span>
+      <span><i style="background:var(--c1)"></i>국민연금</span>
+      <span><i style="background:var(--c4)"></i>배당·이자</span>
+    </div>
+    <p class="f-foot">막대에 마우스를 올리면 각 소득원의 설계 포인트가 표시됩니다. 기간은 예시이며, 개인의 퇴직 시점·적립액에 따라 달라집니다.</p>
+  </div>
+</div>
+
+<!-- ================= PART 1 ================= -->
+<section class="part" id="part1">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="part-no">PART 1</span>
+      <h2>퇴직 전에 끝내야 할 준비</h2>
+      <p class="sub">퇴직 절차가 시작되면 시간이 없습니다. 재직 중에만 할 수 있는 일들을 먼저 해두는 것이 이 가이드에서 가장 자주 반복되는 교훈입니다.</p>
+    </div>
+
+    <h3>재직 중에만 가능한 것부터</h3>
+    <ul class="ticks">
+      <li><b>IRP 계좌를 금융기관별로 미리 개설</b> — 퇴직금 분리 수령(일부 일시금·일부 연금) 전략을 쓰려면 서로 다른 금융기관에 IRP가 2개 이상 필요합니다. 가입이 수월한 재직 중에 만들어 두세요.</li>
+      <li><b>이력서 정리</b> — 재취업용이자, 회사 생활을 정리하는 자서전. 퇴사 후에는 좀처럼 손이 가지 않습니다.</li>
+      <li><b>국민내일배움카드 발급</b> — 1인당 300만원(일부 대상 500만원)의 교육훈련비 지원. HRD-Net에서 퇴직 전 신청 가능하며, 훈련비의 50~85%가 지원됩니다.</li>
+      <li><b>국민연금공단 무료 재무설계 상담(2회)</b> — 주거지 인근 지사에서 받을 수 있고, 노후준비서비스(csa.nps.or.kr)도 함께 활용하세요.</li>
+      <li><b>회사 은퇴자 교육(생애경력설계 과정) 수강</b> — 재무설계·경력 대안 탐색(산학교수, 귀농·귀촌, 봉사)을 다룹니다. 퇴직 후에 들으면 재무 설계가 끝난 뒤라 효용이 크게 떨어지므로 반드시 퇴직 전에 신청하세요.</li>
+    </ul>
+
+    <h3>임금피크 진입 vs 희망퇴직 <span class="tag">의사결정</span></h3>
+    <p>퇴직 시점을 정하는 가장 큰 갈림길입니다. 저자의 경우 임금피크 진입을 가정해 비교한 결과, 세금까지 고려하면 희망퇴직이 유리하다고 판단했습니다. 다만 고액 연봉에 높은 성과급을 받고 대학생 자녀가 여럿이라면 결론이 달라질 수 있으니 반드시 본인 조건으로 계산해 보세요.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>임금피크 진입과 희망퇴직 비교 (저자 경험 기준 · 회사마다 다름)</caption>
+        <thead><tr><th>구분</th><th>임금피크 진입</th><th>희망퇴직</th></tr></thead>
+        <tbody>
+          <tr><th>급여</th><td>매년 약 5%씩 감액</td><td>감액 전 당해연도 연봉 기준으로 위로금 산정</td></tr>
+          <tr><th>적용 세율</th><td class="num"><span class="bad">근로소득세 최고 35%</span></td><td class="num"><span class="good">퇴직소득세 7~8%</span> (동일직장 30년 이상 근속 시)</td></tr>
+          <tr><th>계속 받는 것</th><td>성과급(PS/PI), 연월차수당, 개인연금 회사지원, 건강검진, 복지포인트, 자녀 학자금</td><td>해당 없음 (위로금에 일부 반영)</td></tr>
+          <tr><th>퇴직연금</th><td>DB형 → DC형 자동 전환, 매년 정산 납입</td><td>DC형 투자상품은 수수료 없이 자동 해지되어 IRP로 이전</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">희망퇴직 위로금 산식과 상한은 회사·시기별로 다르며, 예시 기준은 「연봉 × N년 + 자녀 1인당 등록금 1년치」 구조였습니다.</p>
+    </div>
+
+    <div class="warn">
+      <span class="lb">놓치면 돌이킬 수 없는 두 가지</span>
+      <p><b>① 생일 월(月) 전에 의사 표시.</b> 임금피크에 일단 진입하면 위로금 조건이 크게 불리해집니다(잔여 근무개월수 기준). 또 임금피크 진입 연도의 계약연봉은 생일 월에 따라 전년보다 줄어들 수 있고, 그만큼 위로금도 줄어듭니다. 인사팀에서 먼저 연락해 주지 않으므로 본인이 직접 챙겨야 합니다.</p>
+      <p><b>② 퇴직소득 중간정산 합산특례 신청.</b> 과거에 퇴직금 중간정산을 했다면 근속연수가 정산 시점부터 다시 계산됩니다. 인사팀에 합산특례 적용을 요청하면 입사 시점부터의 근속연수가 인정되어 퇴직소득세율이 크게 낮아집니다. 아래 PART 2에서 금액으로 확인하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 2 ================= -->
+<section class="part" id="part2">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="part-no">PART 2</span>
+      <h2>퇴직금 수령 설계와 절세</h2>
+      <p class="sub">같은 퇴직금이라도 어떤 계좌로, 어떤 순서로 받느냐에 따라 세금이 수천만 원 단위로 달라집니다. 이 파트가 이 가이드의 심장입니다.</p>
+    </div>
+
+    <h3>근속연수가 곧 세율이다</h3>
+    <p>퇴직소득세는 법정퇴직금과 희망퇴직 위로금을 합산해 계산하며, <b>동일 직장 근속연수가 길수록 세율이 낮아집니다.</b> 중간정산 합산특례를 적용해 근속연수 18년이 31년으로 바로잡히면, 퇴직금 6억원 기준으로 세금이 이렇게 달라집니다.</p>
+
+    <div class="figure">
+      <p class="f-title">퇴직소득세 비교 — 퇴직금 6억원 기준</p>
+      <p class="f-sub">중간정산 합산특례 적용 여부에 따른 근속연수별 세액 (저자 사례)</p>
+      <div class="cmp">
+        <div class="cr">
+          <div class="cl"><span>근속연수 18년 적용 (특례 미신청)</span><b>7,200만원 · 실효세율 12%</b></div>
+          <div class="track"><div class="fill" style="width:100%;background:var(--ink-3)"></div></div>
+        </div>
+        <div class="cr">
+          <div class="cl"><span>근속연수 31년 적용 (합산특례 신청)</span><b>4,600만원 · 실효세율 7.7%</b></div>
+          <div class="track"><div class="fill" style="width:64%;background:var(--c1)"></div></div>
+        </div>
+      </div>
+      <p class="f-foot">신청 한 번으로 약 <b>2,600만원</b>의 차이. 중간정산 이력이 있다면 퇴직 확정 전에 반드시 인사팀에 합산특례를 요청하세요.</p>
+    </div>
+
+    <h3>IRP로 받고, 연금을 "개시"한 뒤 인출하라</h3>
+    <p>퇴직금을 받는 방법은 일시금과 연금 두 가지가 아니라, 사실상 세 가지입니다. 핵심은 <b>연금 개시 후 인출</b>이라는 세 번째 길입니다.</p>
+    <ul class="ticks">
+      <li><b>일반 계좌로 일시금 수령</b> — 퇴직소득세(30년 근속 시 7~8%)를 전액 납부. 감면 혜택 없음.</li>
+      <li><b>IRP로 받고 연금으로 수령</b> — 연금수령한도 내 인출분은 퇴직소득세의 <b>30%를 감면</b>(연금수령 11년차부터는 40% 감면).</li>
+      <li><b>IRP로 받고 연금 개시 후 큰 금액 인출</b> — 목돈이 필요해도, 연금을 개시한 뒤 인출하면 그 해 수령한도까지는 30% 감면을 받고 초과분만 원래 세율을 적용받습니다. 전액 일시 인출조차 연금 개시 후에 하는 것이 유리합니다.</li>
+    </ul>
+
+    <div class="note">
+      <span class="lb">연금수령연차 — 숨어 있는 카드</span>
+      <p>2013년 3월 1일 이전에 설정된 퇴직연금(DB/DC)에 가입되어 있었다면, 퇴직금을 받는 IRP에 <b>연금수령연차 5년차가 기본 부여</b>됩니다. 연차가 높을수록 연간 수령한도가 커져서, 첫해부터 큰 금액을 감면 세율로 인출할 수 있습니다. 회사가 2007년에 퇴직연금을 도입했다면 2013년 이후 입사자가 아닌 한 대부분 해당됩니다. 본인 연차는 금융기관에 꼭 확인하세요.</p>
+    </div>
+
+    <div class="calc">
+      <h4>연간 연금수령한도 계산기</h4>
+      <p class="c-sub">연금수령한도 = 연금계좌 평가액 ÷ (11 − 연금수령연차) × 120%</p>
+      <div class="frm">
+        <div>
+          <label for="c-amt">연금계좌 평가액 (만원)</label>
+          <input id="c-amt" type="number" value="60000" min="0" step="1000" inputmode="numeric">
+        </div>
+        <div>
+          <label for="c-yr">연금수령연차</label>
+          <select id="c-yr">
+            <option value="1">1년차</option><option value="2">2년차</option><option value="3">3년차</option>
+            <option value="4">4년차</option><option value="5">5년차</option>
+            <option value="6" selected>6년차</option>
+            <option value="7">7년차</option><option value="8">8년차</option><option value="9">9년차</option>
+            <option value="10">10년차</option><option value="11">11년차 이상</option>
+          </select>
+        </div>
+        <div class="res">
+          <div class="rk">올해 감면 세율로 인출 가능한 금액</div>
+          <div class="rv" id="c-out">1억 4,400만원</div>
+        </div>
+      </div>
+      <p class="c-note">예 : 퇴직금 6억원 · 기본 5년차 + 입금 이듬해 1년차 = 6년차라면 6억 ÷ (11−6) × 120% = <b>연 1억 4,400만원</b>까지 30% 감면 세율로 인출할 수 있습니다. 11년차 이상부터는 수령한도 자체가 없어집니다. 단, 연금수령 요건(5년 또는 10년 이상)을 유지해야 하므로 초반에 너무 많이 빼서 원금이 조기 소진되지 않도록 조절하세요.</p>
+    </div>
+
+    <h3>일시금과 연금, 둘 다 갖는 법 <span class="tag">분리 수령</span></h3>
+    <p>하나의 IRP 안에서는 "일부는 연금, 일부는 일시금"이 불가능합니다. 그래서 <b>서로 다른 금융기관에 IRP를 2개</b> 만들어, 예를 들어 법정퇴직금은 A기관 IRP에서 일시금으로(개시 후 인출), 희망퇴직 위로금은 B기관 IRP에서 연금으로 받는 구성이 가능합니다.</p>
+    <div class="warn">
+      <span class="lb">연말정산용 IRP에 퇴직금을 섞지 마세요</span>
+      <p>세액공제 목적으로 납입해 온 IRP에 퇴직금을 받은 뒤 일시금으로 찾으면, 그동안 공제받은 세액공제분(16.5%)을 모두 반납해야 합니다. 개인 납입분과 퇴직금은 "모두 연금" 또는 "모두 일시금"으로만 움직일 수 있기 때문입니다. 퇴직금 전용 IRP를 새로 만드는 것이 안전합니다.</p>
+    </div>
+
+    <h3>운용수익에 붙는 세금까지 설계</h3>
+    <p>IRP 안에서 퇴직금을 굴려 생긴 수익(이자·분배금·매매차익)은 연금으로 인출할 때 <b>3.3~5.5%의 연금소득세</b>로 저율 과세됩니다(70세 미만 5.5% · 70~80세 4.4% · 80세 이상 3.3%). 인출 순서가 「퇴직원금 → 운용수익」이므로 초기에는 수익분 세금을 걱정할 필요가 없습니다. 사적연금 수령액이 연 1,500만원을 넘으면 종합과세와 16.5% 분리과세 중 선택하게 되는데, 총소득이 크지 않다면 종합과세 쪽 세율이 더 낮을 수도 있습니다. PART 5의 세금 표에서 정리합니다.</p>
+  </div>
+</section>
+
+<!-- ================= PART 3 ================= -->
+<section class="part" id="part3">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="part-no">PART 3</span>
+      <h2>퇴직 직후 두 달의 행정</h2>
+      <p class="sub">퇴직 후 첫 두 달에는 기한이 있는 일들이 몰려 있습니다. 순서대로 처리하면 놓치는 것 없이 지나갈 수 있습니다.</p>
+    </div>
+
+    <ol class="tl">
+      <li class="major"><span class="when">D-DAY · 퇴직</span><span class="what">퇴직금 수령용 IRP 계좌를 인사팀에 제출</span>
+        <p>연금저축계좌는 불가, 반드시 IRP여야 합니다. 분리 수령 전략을 쓴다면 계좌별 용도를 미리 정해 두세요.</p></li>
+      <li><span class="when">D+7 이내</span><span class="what">회사의 4대보험 상실신고·이직확인서 처리 확인</span>
+        <p>실업급여의 출발점입니다. 고용보험 토탈서비스에서 「이직확인서 처리여부 조회」로 직접 확인할 수 있습니다.</p></li>
+      <li><span class="when">D+14</span><span class="what">퇴직금 입금 (연금사업자 → 개인 IRP)</span>
+        <p>연월차 정산액은 급여계좌로 별도 입금됩니다. 전년도 만근분과 당해연도 근무 발생분이 함께 정산됩니다.</p></li>
+      <li class="major"><span class="when">1개월 이내</span><span class="what">단체 실손보험 → 개인 실손보험 전환 신청</span>
+        <p>직전 5년간 보험금 수령 200만원 이내, 10대 중대질병 이력이 없으면 무심사 전환됩니다. 기한이 짧으니 최우선으로 처리하세요.</p></li>
+      <li class="major"><span class="when">2개월 이내</span><span class="what">건강보험 임의계속가입 신청 여부 결정</span>
+        <p>지역가입자 보험료가 직장 시절 본인부담금보다 비싸다면, 퇴직 전 수준의 보험료로 3년간 낼 수 있는 임의계속가입을 신청합니다.</p></li>
+      <li><span class="when">D+14 이후</span><span class="what">실업급여(구직급여) 신청</span>
+        <p>워크넷 구직등록 → 수급자격 신청 → 고용센터 집체교육 순서. 퇴직 후 1년 이내에 신청해야 소정급여일수를 다 쓸 수 있습니다.</p></li>
+      <li><span class="when">다음해 5월</span><span class="what">종합소득세 신고 (홈택스)</span>
+        <p>퇴사 연도 급여는 회사가 신고하지만, 퇴사 후 입금된 연월차 정산액 등은 본인이 5월에 직접 신고해야 합니다.</p></li>
+    </ol>
+
+    <h3>건강보험 — 은퇴 가계의 최대 고정비 <span class="tag">피부양자 전략</span></h3>
+    <p>퇴직하면 직장가입자에서 지역가입자로 바뀌며 보험료가 소득·재산 기준으로 다시 계산됩니다. 최선은 배우자·자녀의 피부양자로 등록되는 것, 차선은 임의계속가입 3년입니다.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>피부양자 자격 요건 (모두 충족해야 유지)</caption>
+        <thead><tr><th>구분</th><th>기준</th><th>유의점</th></tr></thead>
+        <tbody>
+          <tr><th>소득</th><td class="num">연 소득 합계 2,000만원 이하</td><td>단 1원만 초과해도 탈락. 사업소득(상가임대 등)은 1원이라도 있으면 즉시 탈락</td></tr>
+          <tr><th>재산</th><td class="num">재산세 과세표준 5.4억원 이하</td><td>5.4억~9억원 구간은 연 소득 1,000만원 이하일 때만 인정, 9억원 초과는 무조건 탈락</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">기준은 시가가 아닌 재산세 과세표준입니다. 부부가 모두 소득이 있으면 판정이 복잡하므로 공단 상담을 권합니다.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>소득 종류별 건강보험료 부과 여부</caption>
+        <thead><tr><th>소득 종류</th><th>부과 여부</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><th>사적연금 (IRP·연금저축)</th><td><span class="good">미부과</span></td><td>연금소득으로 분류되어 현재 보험료 미부과 (향후 부과 논의 가능성은 있음)</td></tr>
+          <tr><th>ISA 만기 수익</th><td><span class="good">미부과</span></td><td>배당·매매차익 모두 부과 대상 아님 — 은퇴 계좌로 유리한 핵심 이유</td></tr>
+          <tr><th>국민연금 등 공적연금</th><td><span class="bad">부과</span></td><td>연금소득의 50%만 부과 대상에 산입</td></tr>
+          <tr><th>이자·배당 (일반 계좌)</th><td><span class="bad">부과</span></td><td>연 1,000만원 이하는 전액 미부과이나, 1,001만원이 되는 순간 <b>전액</b>이 부과 대상 (문턱 효과)</td></tr>
+          <tr><th>주택임대소득</th><td>조건부</td><td>등록 임대사업자 연 1,000만원 · 미등록 연 400만원까지 미부과</td></tr>
+          <tr><th>상가임대소득</th><td><span class="bad">부과</span></td><td>지역가입자는 필요경비 공제 후 전액 부과 + 피부양자 자격도 즉시 탈락</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>실업급여 — 잊지 말고 챙길 권리 <span class="tag">2026 기준</span></h3>
+    <p>고용보험 가입기간 10년 이상 · 50세 이상이면 <b>270일간</b> 구직급여를 받습니다. 2026년 이직자부터 1일 상한액은 68,100원으로, 최대 약 <b>1,839만원</b>에 해당합니다.</p>
+    <ul class="ticks">
+      <li><b>절차</b> — 워크넷 구직등록 후 수급자격 신청, 1차는 고용센터 집체교육 필수. 이후 4주마다 실업인정(2~3차는 온라인 가능, 4차는 출석), 5차부터는 4주에 구직활동 2회, 8차부터는 주 1회 구직활동만 인정됩니다.</li>
+      <li><b>구직외 활동 활용</b> — 온라인 취업특강(전체 기간 최대 3회)·직업심리검사·HRD-Net 직업훈련(30시간 이상은 2회 인정)으로 구직활동을 대체할 수 있습니다.</li>
+      <li><b>국민연금 실업크레딧</b> — 실업급여 신청서 뒷면에서 함께 신청. 9개월간 국민연금 보험료의 75%를 국가가 부담합니다(재산 과세표준 6억원 이하 등 요건 있음).</li>
+      <li><b>워크넷 직종 선택 주의</b> — 등록한 직종으로만 구직활동·직업훈련이 인정되므로 신중하게 고르세요. 실업인정일 요일도 첫 지정 후 계속 유지됩니다.</li>
+    </ul>
+    <div class="warn">
+      <span class="lb">해외여행과 실업인정</span>
+      <p>해외에서 온라인으로 실업인정을 신청하면 부정수급이 됩니다(해외 IP·출입국기록 대조). 장기 여행은 「수급기간 연기 신고」(최대 42일, 1회, 센터 방문)로 미루고, 단기 여행은 실업인정일과 겹치지 않게 일정을 잡으세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 4 ================= -->
+<section class="part" id="part4">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="part-no">PART 4</span>
+      <h2>3층 연금을 내 편으로</h2>
+      <p class="sub">국민연금 · 퇴직연금 · 개인연금. 각 층의 성격이 다르므로 역할을 나눠 맡기는 것이 설계의 핵심입니다.</p>
+    </div>
+
+    <h3>1층 — 국민연금 <span class="tag">물가연동 종신</span></h3>
+    <p>국민연금은 <b>매년 물가상승률만큼 수령액이 올라가는 유일한 연금</b>입니다. 사적연금은 20년을 받아도 첫해와 마지막 해 금액이 같습니다 — 20년 전 짜장면이 2~3천원, 지금 7천원임을 떠올리면 물가연동의 가치가 실감됩니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>출생연도별 노령연금 수급개시연령</caption>
+        <thead><tr><th>출생연도</th><th>개시 연령</th><th>조기수령 가능 연령</th></tr></thead>
+        <tbody>
+          <tr><th>1957 ~ 1960년생</th><td class="num">63세</td><td class="num">58세</td></tr>
+          <tr><th>1961 ~ 1964년생</th><td class="num">63세</td><td class="num">58세</td></tr>
+          <tr><th>1965 ~ 1968년생</th><td class="num">64세</td><td class="num">59세</td></tr>
+          <tr><th>1969년생 이후</th><td class="num">65세</td><td class="num">60세</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">조기수령은 1년당 6% 감액(최대 5년 30%), 연기수령은 1년당 7.2% 가산. 감액은 평생 적용되는 데다 물가연동 기준액 자체가 낮아지므로 신중히 판단하세요.</p>
+    </div>
+    <ul class="ticks">
+      <li><b>임의계속가입</b> — 60세 이후에도 최소 월 9만원으로 가입을 이어가 수령액을 키울 수 있습니다. 지역가입 첫 1년은 보험료의 50%를 지원하는 제도도 있으니, 실업크레딧 9개월을 먼저 받고 이어서 활용하면 좋습니다.</li>
+      <li><b>자녀 임의가입</b> — 18세 이상 자녀를 임의가입시켜 첫 달 9만원만 내고 납부중지해 두면, 취업 후 추후납부로 가입기간을 살릴 수 있습니다.</li>
+      <li><b>세액공제확인서</b> — 연금 수령 개시 때 홈택스에서 발급해 제출하면, 과거 소득공제 받지 않은 납부액만큼 과세 대상에서 빠집니다. 배우자 임의가입분도 해당됩니다.</li>
+    </ul>
+
+    <h3>2층 — 회사지원 개인연금 <span class="tag">삼성생명 · 삼성화재</span></h3>
+    <ul class="ticks">
+      <li><b>수령 기간을 물가로 검증</b> — 5~25년 중 선택할 수 있는데, 같은 금액을 20년 받는 것보다 <b>10년으로 압축 수령</b>해 국민연금 개시 전 공백을 메우는 편이 화폐가치 하락 방어에 유리할 수 있습니다.</li>
+      <li><b>삼성생명 상품의 복리 카드</b> — 연금을 개시하되 수령 계좌를 연결하지 않으면, 미수령분이 높은 공시이율 복리로 계속 적립되는 경우가 있습니다. 적립액 1억원 · 5년 수령 기준으로 2천만원 이상의 이자 차이가 날 수 있으니 <b>반드시 삼성생명에 문의</b>해 본인 상품의 조건을 확인하세요 (삼성화재 상품은 해당 없음이 확인됨).</li>
+      <li><b>비과세 여부 확인</b> — 2000년대 초 이전에 가입된 세제지원 개인연금(노후안심보험 등)은 5년 이상 수령 시 전액 비과세에 종합소득세 신고 대상도 아닙니다. 연말정산 세액공제를 받았더라도 마찬가지입니다.</li>
+      <li><b>일시금이 필요하면 6개월 이내</b> — 퇴직 후 6개월 안에 해지하면 중도해지 수수료 없이 전액 수령(비과세)이 가능하지만, 최저보증이율(예: 4%) 복리 혜택을 포기하는 셈이므로 보험사의 시뮬레이션을 받아 비교하세요.</li>
+      <li><b>회사지원 마지막 한 방울까지</b> — 연금개시 시점을 1년 연장하면 퇴직 전 남은 기간의 회사지원분(그리고 최초 가입 시 회사가 선납한 2개월분)을 더 받을 수 있습니다. 아직 재직 중인 후배라면 개인 추가납입 한도를 최대로 채워 두는 것을 권합니다.</li>
+    </ul>
+
+    <h3>3층 — 계좌 3형제 : IRP · 연금저축 · ISA</h3>
+    <p>은퇴자금 운용의 실제 무대입니다. 성격이 조금씩 달라, 셋을 조합하면 절세 효과가 커집니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>IRP · 연금저축 · ISA 비교</caption>
+        <thead><tr><th>구분</th><th>IRP</th><th>연금저축</th><th>ISA (중개형)</th></tr></thead>
+        <tbody>
+          <tr><th>개설</th><td>금융기관당 1개 (퇴직금 수령용은 추가 가능)</td><td>같은 기관에서도 여러 개 가능</td><td>전 금융기관 통틀어 1인 1계좌</td></tr>
+          <tr><th>납입 한도</th><td class="num">연금계좌 합산 연 1,800만원<br>(퇴직금 입금은 무제한)</td><td class="num">좌동 (합산)</td><td class="num">연 4,000만원 · 총 2억원</td></tr>
+          <tr><th>자산 배분 규제</th><td>위험자산 최대 70% (안전자산 30% 의무)</td><td>제한 없음 (ETF 100% 가능)</td><td>제한 없음 · 국내 상장 주식 직접투자 가능</td></tr>
+          <tr><th>투자 가능 상품</th><td>예금·채권·펀드·국내상장 ETF·리츠·인프라펀드</td><td>펀드·국내상장 ETF (인프라펀드 직접투자 불가)</td><td>국내 주식·ETF·펀드·채권</td></tr>
+          <tr><th>세제 혜택</th><td>세액공제 연 900만원(연금저축 합산) + 과세이연 + 연금소득세 3.3~5.5%</td><td>좌동</td><td>수익 200만원(서민형 400만원) 비과세, 초과분 9.9% 분리과세 + 손익통산</td></tr>
+          <tr><th>건강보험료</th><td><span class="good">미부과</span></td><td><span class="good">미부과</span></td><td><span class="good">미부과</span></td></tr>
+          <tr><th>활용 팁</th><td>수수료가 사실상 0%인 증권사에서 개설. 해외지수는 국내상장 해외 ETF로</td><td>안전자산 의무가 없어 배당 ETF 집중 투자에 유리</td><td>의무기간 3년마다 만기해지→재가입으로 비과세 한도를 반복 사용. 만기금은 60일 내 연금계좌 이전 시 추가 세액공제(전환액 10%, 최대 300만원)</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note">세 계좌 모두 해외 상장 ETF(미국 직상장 S&amp;P500 등) 직접투자는 불가 — 같은 지수를 추종하는 국내상장 ETF를 활용합니다. 국내 주식 매매차익은 원래 비과세이므로 일반 증권계좌로 충분합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 5 ================= -->
+<section class="part" id="part5">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="part-no">PART 5</span>
+      <h2>은퇴자금 운용 — 지키면서 꺼내 쓰는 기술</h2>
+      <p class="sub">은퇴 이후의 투자는 수익률 게임이 아니라 인출 게임입니다. 원금을 지키면서 현금흐름을 만드는 것이 목표입니다.</p>
+    </div>
+
+    <h3>대원칙 — 배당으로 생활비를, 원금은 최대한 보존</h3>
+    <p>퇴직금 투자에 실패하면 고령의 나이에 다시 생활전선에 나서야 합니다. 그래서 이 가이드의 결론은 단순합니다. <b>안정적인 배당 주식과 배당 ETF의 현금흐름으로 생활비를 만들고, 퇴직 원금은 최대한 유지</b>하는 것. 현역 시절부터 소액으로 연습해 보는 것을 강력히 권합니다.</p>
+
+    <h3>인출 전략 3가지 <span class="tag">참고 프레임</span></h3>
+    <div class="cards">
+      <div class="card">
+        <h4><span class="n">01</span>4% 룰</h4>
+        <p>은퇴 첫해 자산의 4%를 인출하고 매년 물가만큼 조정. 약 30년간 자산 고갈 위험이 낮다는 고전적 기준선. <b>내 자산으로 월 생활비가 나오는지 가늠하는 잣대</b>로 쓰세요.</p>
+      </div>
+      <div class="card">
+        <h4><span class="n">02</span>버킷 전략</h4>
+        <p>자산을 단기(1~2년 생활비·현금성) / 중기(3~10년·채권) / 장기(10년+·주식) 세 버킷으로 분리. <b>하락장에 주식을 팔지 않아도 되는 구조</b>를 만들어 시퀀스 리스크를 줄입니다.</p>
+      </div>
+      <div class="card">
+        <h4><span class="n">03</span>변동 인출법</h4>
+        <p>포트폴리오 성과에 따라 인출률을 4~6% 사이에서 조정하는 가드레일 방식. <b>시장이 좋을 때 조금 더, 나쁠 때 조금 덜</b> — 유연함이 자산 수명을 늘립니다.</p>
+      </div>
+    </div>
+    <p class="muted">한국형 조합 : 기본 생활비는 국민연금·개인연금이 맡고, 여가비 등 추가 지출만 포트폴리오 인출로 채우면 인출률을 훨씬 보수적으로 가져갈 수 있습니다.</p>
+
+    <h3>은퇴 후 세금 지도 <span class="tag">2026 기준</span></h3>
+    <div class="tbl-wrap">
+      <table>
+        <caption>소득 종류별 과세 방식 요약</caption>
+        <thead><tr><th>소득</th><th>과세 방식</th><th>설계 포인트</th></tr></thead>
+        <tbody>
+          <tr><th>사적연금 (연 1,500만원 이하)</th><td class="num">연금소득세 3.3~5.5% 분리과세</td><td>인출 계획을 연 1,500만원 안쪽으로 설계하는 것이 기본</td></tr>
+          <tr><th>사적연금 (연 1,500만원 초과)</th><td class="num">전액 16.5% 분리과세 또는 종합과세 중 선택</td><td>총소득 5,000만원 이하라면 종합과세(세율 15% 구간)가 오히려 유리할 수 있음</td></tr>
+          <tr><th>퇴직금 (연금 수령분)</th><td class="num">퇴직소득세의 70% (11년차부터 60%)</td><td>분리과세로 종결 — 종합소득에 합산되지 않음</td></tr>
+          <tr><th>국민연금</th><td class="num">다른 소득 있으면 종합과세 (과세 대상은 일부)</td><td>국민연금만 있으면 사실상 신고 부담 없음. 2002년 이전 납입분은 비과세</td></tr>
+          <tr><th>이자·배당</th><td class="num">15.4% 원천징수, 연 2,000만원 초과분은 종합과세</td><td>1,000만원(건보료)·2,000만원(종합과세) 두 개의 문턱을 기억</td></tr>
+          <tr><th>ISA 만기 수익</th><td class="num">200만원(서민형 400만원) 비과세 + 초과분 9.9%</td><td>종합소득세·건보료 모두 무관 — 은퇴 후 최고의 그릇</td></tr>
+          <tr><th>주택연금</th><td class="num">비과세 (대출 구조)</td><td>소득세 자체가 발생하지 않음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>피해야 할 세 가지</h3>
+    <div class="cards">
+      <div class="card">
+        <h4>신규 분양상가</h4>
+        <p>지식산업센터·신축 아파트 상가 포함. 임대소득 1원에 <b>피부양자 즉시 탈락</b>, 종합소득세·건보료 부과, 공실 위험까지. 경험자의 표현으로는 "절대 피하라".</p>
+      </div>
+      <div class="card">
+        <h4>오피스텔 임대</h4>
+        <p>연 임대료 2,000만원 초과 시 종합과세, 피부양자 탈락에 노후화에 따른 <b>수리·민원 스트레스</b>가 이어집니다. 숫자에 안 잡히는 비용이 큽니다.</p>
+      </div>
+      <div class="card">
+        <h4>공격적 주식 · 코인</h4>
+        <p>퇴직금은 다시 벌 수 없는 돈입니다. 투자 실패의 대가는 <b>고령의 재취업</b> — 현역 시절보다 훨씬 힘든 노동입니다. 배당 중심의 보수적 운용을 지키세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 6 ================= -->
+<section class="part" id="part6">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="part-no">PART 6</span>
+      <h2>돈이 전부는 아니다 — 삶의 네 기둥</h2>
+      <p class="sub">삼성생명 은퇴연구소는 은퇴 준비를 재무 하나가 아닌 네 영역으로 진단합니다. 은퇴자의 57%가 생계를 위해 다시 일자리를 원한다는 조사가 말해 주듯, 네 기둥이 함께 서야 은퇴가 성공합니다.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="p-e">FINANCE</p>
+        <p class="p-k">안정된 삶 · 재무</p>
+        <p>3층 연금과 인출 전략으로 만드는 예측 가능한 현금흐름. 이 가이드의 PART 1~5가 다루는 영역입니다.</p>
+      </div>
+      <div class="pillar">
+        <p class="p-e">HEALTH</p>
+        <p class="p-k">건강한 삶 · 건강</p>
+        <p>의료비는 노후 지출의 최대 변수. 실손보험 전환을 챙기고, 시간이 생긴 지금이야말로 운동 습관을 만들 적기입니다.</p>
+      </div>
+      <div class="pillar">
+        <p class="p-e">ACTIVITY</p>
+        <p class="p-k">활기찬 삶 · 활동</p>
+        <p>내일배움카드로 새 기술을 배우고, 산학교수·귀농귀촌·봉사 등 경력 대안을 탐색하세요. 일은 소득이자 리듬입니다.</p>
+      </div>
+      <div class="pillar">
+        <p class="p-e">RELATION</p>
+        <p class="p-k">어울리는 삶 · 관계</p>
+        <p>회사 명함이 사라진 뒤의 관계망은 저절로 생기지 않습니다. 가족·친구·지역 커뮤니티에 의식적으로 시간을 투자하세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section class="part" id="checklist">
+  <div class="wrap">
+    <div class="part-head">
+      <span class="part-no">FINAL</span>
+      <h2>한 장 체크리스트</h2>
+      <p class="sub">체크 상태는 이 브라우저에 저장됩니다. 퇴직 여정 내내 이 페이지를 대시보드처럼 쓰세요.</p>
+    </div>
+    <div class="check-group" id="cklist">
+      <h4>퇴직 전</h4>
+      <label class="chk"><input type="checkbox" data-k="c1"><span>금융기관별 IRP 계좌 개설 (2곳 이상)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c2"><span>퇴직소득 중간정산 합산특례 신청 (중간정산 이력자)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c3"><span>생일 월 전에 희망퇴직 의사 표시 · 조건 확인</span></label>
+      <label class="chk"><input type="checkbox" data-k="c4"><span>국민내일배움카드 발급 · 생애경력설계 교육 수강</span></label>
+      <label class="chk"><input type="checkbox" data-k="c5"><span>국민연금공단 무료 재무설계 상담(2회) 예약</span></label>
+      <label class="chk"><input type="checkbox" data-k="c6"><span>개인연금 연금개시 연장으로 회사지원분 극대화</span></label>
+      <h4>퇴직 시</h4>
+      <label class="chk"><input type="checkbox" data-k="c7"><span>퇴직금 수령용 IRP 계좌 인사팀 제출 (분리 수령 설계 반영)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c8"><span>본인의 연금수령연차 금융기관에 확인 (2013.3.1 이전 가입 여부)</span></label>
+      <h4>퇴직 후 1~2개월</h4>
+      <label class="chk"><input type="checkbox" data-k="c9"><span>단체 실손보험 → 개인 실손 전환 (1개월 이내)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c10"><span>건강보험 임의계속가입 vs 지역가입 보험료 비교 (2개월 이내)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c11"><span>이직확인서 처리 확인 후 실업급여 신청 + 실업크레딧 동시 신청</span></label>
+      <label class="chk"><input type="checkbox" data-k="c12"><span>연금 개시 신청 후 인출 (개시 전 인출 금지!)</span></label>
+      <h4>이후 매년</h4>
+      <label class="chk"><input type="checkbox" data-k="c13"><span>연금 인출액 연 1,500만원 문턱 점검 (사적연금 과세분)</span></label>
+      <label class="chk"><input type="checkbox" data-k="c14"><span>이자·배당 1,000만원(건보)·2,000만원(종합과세) 문턱 점검</span></label>
+      <label class="chk"><input type="checkbox" data-k="c15"><span>5월 종합소득세 신고 · ISA 3년 만기 사이클 관리</span></label>
+    </div>
+  </div>
+</section>
+
+<p class="fin">「은퇴 준비의 절반은 제도를 아는 것이고,<br>나머지 절반은 <b>기한 안에 실행하는 것</b>이다.」</p>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap-wide">
+    <div class="cols">
+      <div>
+        <h5>일러두기</h5>
+        <p>이 페이지는 2024년 11월 퇴직자의 경험 정리 자료를 바탕으로, 삼성생명 은퇴연구소 조사와 공공기관 공개 자료를 더해 재구성한 참고용 가이드입니다.
+        희망퇴직 조건·사내 절차는 회사와 시기에 따라 다르며, 세법·연금·건강보험 제도는 수시로 개정됩니다.
+        실행 전 반드시 국민연금공단(1355) · 건강보험공단(1577-1000) · 거래 금융기관 · 세무 전문가에게 본인 조건으로 확인하시기 바랍니다.</p>
+      </div>
+      <div>
+        <h5>참고 자료</h5>
+        <ul>
+          <li>삼성생명 은퇴연구소 — 한국인의 은퇴준비 조사</li>
+          <li>국민연금공단 — 수급개시연령 · 노후준비서비스 (csa.nps.or.kr)</li>
+          <li>국민건강보험공단 — 피부양자 기준 · 지역보험료 모의계산</li>
+          <li>국세청 — 연금소득 원천징수 · 종합소득세 신고</li>
+          <li>고용노동부 — 2026년 구직급여 상·하한액</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 진행 바 + 목차 하이라이트 */
+  var prog = document.getElementById("progress");
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    var cur = -1;
+    for (var i = 0; i < secs.length; i++){
+      if (secs[i] && secs[i].getBoundingClientRect().top < 120) cur = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle("on", i === cur); });
+  }
+  addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* 연금수령한도 계산기 */
+  var amt = document.getElementById("c-amt"),
+      yr  = document.getElementById("c-yr"),
+      out = document.getElementById("c-out");
+  function fmt(m){ /* m = 만원 */
+    m = Math.round(m);
+    var eok = Math.floor(m / 10000), man = m % 10000, s = "";
+    if (eok > 0) s += eok + "억";
+    if (man > 0) s += (eok > 0 ? " " : "") + man.toLocaleString("ko-KR") + "만";
+    if (!s) s = "0";
+    return s + "원";
+  }
+  function calc(){
+    var a = parseFloat(amt.value) || 0, y = parseInt(yr.value, 10);
+    if (y >= 11){ out.innerHTML = "한도 없음 <small>전액 감면 세율 인출 가능</small>"; return; }
+    out.textContent = fmt(a / (11 - y) * 1.2);
+  }
+  amt.addEventListener("input", calc);
+  yr.addEventListener("change", calc);
+  calc();
+
+  /* 소득 지도 툴팁 */
+  var tip = document.getElementById("tip");
+  document.querySelectorAll(".imap .band").forEach(function(b){
+    b.addEventListener("mousemove", function(e){
+      tip.textContent = b.getAttribute("data-tip");
+      tip.style.display = "block";
+      var x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10);
+      var y = e.clientY + 16;
+      if (y + tip.offsetHeight > innerHeight - 8) y = e.clientY - tip.offsetHeight - 10;
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    });
+    b.addEventListener("mouseleave", function(){ tip.style.display = "none"; });
+  });
+
+  /* 체크리스트 저장 */
+  var KEY = "retire-guide-checks";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  document.querySelectorAll("#cklist input[type=checkbox]").forEach(function(c){
+    var k = c.getAttribute("data-k");
+    if (saved[k]) c.checked = true;
+    c.addEventListener("change", function(){
+      saved[k] = c.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
